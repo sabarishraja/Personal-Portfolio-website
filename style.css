@@ -2,6 +2,12 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#171717,#f2f2f2);--soft:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e4e4e4,#262626);--card:light-dark(#fff,#0f0f0f);--fill:light-dark(#f4f4f4,#181818);--bar:light-dark(#c9c9c9,#444)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
+/* Browsers without light-dark() */
+@supports not (color:light-dark(#000,#fff)){
+  :root{--bg:#fff;--ink:#171717;--soft:#5c5c5c;--line:#e4e4e4;--card:#fff;--fill:#f4f4f4;--bar:#c9c9c9}
+  :root[data-theme=dark]{--bg:#0a0a0a;--ink:#f2f2f2;--soft:#a3a3a3;--line:#262626;--card:#0f0f0f;--fill:#181818;--bar:#444}
+  @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0a0a;--ink:#f2f2f2;--soft:#a3a3a3;--line:#262626;--card:#0f0f0f;--fill:#181818;--bar:#444}}
+}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:32px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -11,7 +17,7 @@ a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:3px}
 .skip{position:absolute;left:-999px}
-.skip:focus{left:16px;top:12px}
+.skip:focus{left:16px;top:12px;z-index:10;padding:10px 16px;border-radius:7px;background:var(--ink);color:var(--bg)}
 
 nav{display:flex;align-items:center;gap:24px;padding-block:20px;font-size:15px}
 nav a{color:var(--soft);text-decoration:none;padding-block:10px}
@@ -104,6 +110,10 @@ dt{font-weight:500}
 /* Motion: plays once, the first time a block is reached */
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes step{from{opacity:0;transform:translateY(6px)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .js .media:not(.play) .chart i{transform:scaleX(0)}
+  .js .media:not(.play) :is(.check div,.frames img){opacity:0}
+}
 .play .chart i{animation:grow .9s cubic-bezier(.2,.7,.2,1) backwards}
 .play .chart div:nth-child(3) i{animation-delay:.1s}
 .play .chart div:nth-child(4) i{animation-delay:.2s}
@@ -115,6 +125,10 @@ dt{font-weight:500}
 .play .frames img:nth-child(2){animation-delay:.12s}
 .play .frames img:nth-child(3){animation-delay:.24s}
 
+@media(max-width:1000px){
+  .wide{flex-direction:column}
+  .wide .media{flex:none;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
+}
 @media(max-width:860px){
   .check,.chart{padding:12px 20px;font-size:13.5px}
   .check p{font-size:15px;margin-bottom:8px}
@@ -123,8 +137,6 @@ dt{font-weight:500}
   .chart p{margin-bottom:6px}
   .chart div{grid-template-columns:86px minmax(0,1fr) 38px 26px;gap:8px;padding-block:5px}
   section{grid-template-columns:minmax(0,1fr)}
-  .wide{flex-direction:column}
-  .wide .media{flex:none;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
   .three{grid-template-columns:minmax(0,1fr)}
   .strip .body{grid-template-columns:minmax(0,1fr)}
 }
@@ -148,5 +160,9 @@ footer{color:var(--soft);font-size:14px;padding-block:88px 40px}
   .btn.line{margin:0 30% 0 -6px}
   section{padding-top:60px}
   dl div{grid-template-columns:minmax(0,1fr);gap:0;padding-block:9px}
+}
+@media(max-width:360px){
+  nav{flex-wrap:wrap;gap:0 12px;font-size:14px}
+  #theme{flex:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
